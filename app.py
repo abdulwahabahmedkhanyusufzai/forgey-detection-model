@@ -8,6 +8,9 @@ import torch.nn.functional as F
 from PIL import Image
 from io import BytesIO
 from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 import uvicorn
 from transformers import AutoImageProcessor, AutoModel
 
@@ -20,7 +23,29 @@ AREA_THR = 200
 MEAN_THR = 0.22
 USE_TTA = True
 
-app = FastAPI(title="Scientific Image Forgery Detection API")
+app = FastAPI(
+    title="Scientific Image Forgery Detection API",
+    description="Detects manipulated regions in scientific images using DINOv2 + adaptive segmentation.",
+    version="1.0.0",
+)
+
+# ── CORS (allow frontend to call the API) ──
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # In production, restrict to your frontend domain
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ── Serve frontend static files ──
+import os as _os
+if _os.path.isdir("./frontend"):
+    app.mount("/app", StaticFiles(directory="frontend", html=True), name="frontend")
+
+    @app.get("/")
+    async def serve_root():
+        return FileResponse("frontend/index.html")
 
 # --- Model Definitions (From your Notebook) ---
 class DinoTinyDecoder(nn.Module):

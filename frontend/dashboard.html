@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ForgeGuard AI</title>
+  <meta name="description" content="ForgeGuard AI Dashboard — analyze images for forgery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="dashboard-page">
+
+  <!-- ── HEADER ── -->
+  <header class="dashboard-header">
+    <div class="dash-header-left">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L3 7.5V14C3 19.55 7.84 24.74 14 26C20.16 24.74 25 19.55 25 14V7.5L14 2Z" stroke="url(#lgd)" stroke-width="1.5" fill="none"/>
+            <circle cx="14" cy="14" r="4" fill="url(#lgd)" opacity="0.9"/>
+            <defs><linearGradient id="lgd" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00f5ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span class="logo-text">Forge<span class="logo-accent">Guard</span></span>
+      </a>
+    </div>
+    <div class="dash-header-right">
+      <div class="dash-user-info">
+        <div class="dash-avatar" id="dashAvatar">DR</div>
+        <span class="dash-username" id="dashUsername">Researcher</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="dashboard-sidebar">
+      <a href="dashboard.html" class="sidebar-link active" id="sideAnalyze">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Analyze Image
+      </a>
+      <a href="#" class="sidebar-link" id="sideHistory">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Reports
+      </a>
+      <div class="sidebar-label">Settings</div>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        API Keys
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Billing
+      </a>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="dashboard-main">
+      <div class="dash-welcome">
+        <h1>Good afternoon, <span class="gradient-text" id="welcomeName">Researcher</span> 👋</h1>
+        <p>Upload an image below to run forgery detection analysis.</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="dash-stats">
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Analyses This Month</div>
+          <div class="dash-stat-num" id="statTotal">0</div>
+          <div class="dash-stat-change">of 50 free</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Forged Detected</div>
+          <div class="dash-stat-num" id="statForged">0</div>
+          <div class="dash-stat-change" style="color:var(--clr-red);">this session</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Authentic Verified</div>
+          <div class="dash-stat-num" id="statAuth">0</div>
+          <div class="dash-stat-change" style="color:var(--clr-green);">this session</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Avg. Confidence</div>
+          <div class="dash-stat-num" id="statConf">—</div>
+          <div class="dash-stat-change">mean score</div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="dash-grid">
+
+        <!-- Upload & Analysis Card -->
+        <div class="dash-card">
+          <div class="dash-card-title">
+            Forgery Analysis
+            <span id="apiStatus">API: <span style="color:var(--clr-amber)">Connecting…</span></span>
+          </div>
+
+          <!-- Upload Zone -->
+          <div class="dash-upload" id="dashUploadZone">
+            <input type="file" id="dashFileInput" accept="image/*" hidden />
+            <div class="dash-upload-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <p class="dash-upload-text">Drag & drop or <button class="upload-browse" onclick="document.getElementById('dashFileInput').click()">browse</button></p>
+            <p class="dash-upload-hint">PNG, JPG, TIFF • Max 20MB</p>
+          </div>
+
+          <!-- Preview + Analysis Result -->
+          <div id="dashAnalysisPanel" style="display:none; margin-top: 20px;">
+            <div style="display:flex; gap:20px; flex-wrap: wrap;">
+              <div style="flex:1; min-width:200px;">
+                <p style="font-size:0.75rem;color:var(--clr-text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Preview</p>
+                <img id="dashPreviewImg" src="" alt="Preview" style="width:100%;border-radius:var(--radius-md);border:1px solid var(--clr-border);max-height:220px;object-fit:contain;background:var(--clr-surface-2);" />
+              </div>
+              <div style="flex:1; min-width:200px;">
+                <p style="font-size:0.75rem;color:var(--clr-text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Result</p>
+                <div id="dashAnalysisResult">
+                  <!-- Loading state -->
+                  <div id="dashAnalysisLoading" style="display:flex;align-items:center;gap:12px;padding:20px 0;">
+                    <div class="spinner"></div>
+                    <span style="color:var(--clr-text-muted);font-size:0.9rem;">Analyzing image…</span>
+                  </div>
+                  <!-- Result state -->
+                  <div id="dashResultContent" style="display:none;">
+                    <div id="dashVerdictBadge" style="display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--radius-md);margin-bottom:16px;font-weight:700;font-size:1rem;">
+                      <span id="dashVerdictIcon" style="font-size:1.2rem;">✓</span>
+                      <span id="dashVerdictLabel">Authentic</span>
+                    </div>
+                    <div style="display:grid;gap:10px;">
+                      <div class="metric-card">
+                        <span class="metric-label">Confidence Mean</span>
+                        <span class="metric-value" id="dashMetricConf">—</span>
+                      </div>
+                      <div class="metric-card">
+                        <span class="metric-label">Manipulated Pixels</span>
+                        <span class="metric-value" id="dashMetricArea">—</span>
+                      </div>
+                      <div class="metric-card">
+                        <span class="metric-label">Threshold</span>
+                        <span class="metric-value" id="dashMetricThr">—</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" style="margin-top:16px;width:100%;" onclick="exportResult()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Export JSON
+                    </button>
+                    <button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%;" onclick="resetDashAnalysis()">
+                      Analyze Another Image
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Results Card -->
+        <div class="dash-card">
+          <div class="dash-card-title">
+            Recent Analyses
+            <span>This session</span>
+          </div>
+          <div class="result-list" id="dashResultList">
+            <div style="text-align:center;padding:40px 0;color:var(--clr-text-faint);font-size:0.85rem;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="margin:0 auto 12px;opacity:0.3;display:block;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              No analyses yet.<br/>Upload an image to get started.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- API Info -->
+      <div style="margin-top:24px;padding:20px 24px;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <p style="font-size:0.85rem;font-weight:600;color:var(--clr-text);margin-bottom:4px;">API Endpoint</p>
+          <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--clr-cyan);background:rgba(0,245,255,0.06);padding:3px 8px;border-radius:4px;">POST http://localhost:8000/detect-forgery</code>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:0.75rem;color:var(--clr-text-faint);">API URL:</span>
+          <input id="apiUrlInput" type="text" class="form-input" value="http://localhost:8000" style="width:220px;padding:7px 12px;font-size:0.8rem;font-family:'JetBrains Mono',monospace;" />
+          <button class="btn btn-outline btn-sm" onclick="checkApiHealth()">Test</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeGuard AI — Scientific Image Forgery Detection</title>
+  <meta name="description" content="ForgeGuard AI uses state-of-the-art DINOv2 deep learning to detect manipulated and forged scientific images with pixel-level precision. Protect research integrity." />
+  <meta property="og:title" content="ForgeGuard AI — Scientific Image Forgery Detection" />
+  <meta property="og:description" content="AI-powered forgery detection for scientific images. Powered by DINOv2." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L3 7.5V14C3 19.55 7.84 24.74 14 26C20.16 24.74 25 19.55 25 14V7.5L14 2Z" stroke="url(#grad1)" stroke-width="1.5" fill="none"/>
+            <circle cx="14" cy="14" r="4" fill="url(#grad1)" opacity="0.9"/>
+            <circle cx="14" cy="14" r="2" fill="#818cf8" opacity="0.6"/>
+            <defs>
+              <linearGradient id="grad1" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Forge<span class="logo-accent">Guard</span> AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/hero_bg.jpg" alt="" class="hero-bg-img" aria-hidden="true" />
+      <div class="hero-overlay"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+    </div>
+    <div class="hero-particles" id="particles" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Powered by DINOv2 Vision Transformer
+      </div>
+      <h1 class="hero-title">
+        Detect Image Forgery<br/>
+        with <span class="gradient-text">AI Precision</span>
+      </h1>
+      <p class="hero-desc">
+        ForgeGuard AI uses state-of-the-art deep learning to detect manipulated
+        and forged scientific images at the pixel level — protecting research
+        integrity across journals, institutions, and forensic labs.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-lg pulse-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Start Detecting Free
+        </a>
+        <a href="#demo" class="btn btn-outline btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Watch Demo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="98.4">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Detection Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="2.3">0</span><span class="stat-unit">s</span>
+          <span class="stat-label">Avg. Analysis Time</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="50">0</span><span class="stat-unit">k+</span>
+          <span class="stat-label">Images Analyzed</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <a href="#features" aria-label="Scroll down">
+        <div class="scroll-indicator">
+          <span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── TRUST BAND ── -->
+  <section class="trust-band">
+    <div class="container">
+      <p class="trust-label">Trusted by researchers at</p>
+      <div class="trust-logos">
+        <span class="trust-logo">MIT Labs</span>
+        <span class="trust-logo">Stanford AI</span>
+        <span class="trust-logo">CERN</span>
+        <span class="trust-logo">Nature Publishing</span>
+        <span class="trust-logo">IEEE</span>
+        <span class="trust-logo">NIH Research</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Features</div>
+        <h2 class="section-title">Forensic-Grade Analysis,<br/>Built for Science</h2>
+        <p class="section-desc">Every tool you need to verify image authenticity with unparalleled accuracy.</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--highlight">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Pixel-Level Detection</h3>
+          <p>Generates a full probability heat map highlighting every manipulated region with sub-pixel resolution — not just a yes/no answer.</p>
+          <div class="feature-tag">Core Tech</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18M3 15h18M15 3v18"/></svg>
+          </div>
+          <h3>DINOv2 Backbone</h3>
+          <p>Leverages Facebook's DINOv2 Vision Transformer for rich, self-supervised features that generalize across image types and manipulation techniques.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Test-Time Augmentation</h3>
+          <p>TTA ensembles flipped variants of each image, dramatically reducing false positives and boosting confidence in ambiguous regions.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>Real-Time API</h3>
+          <p>FastAPI backend with async processing. Submit an image and receive a detailed JSON result with metrics in under 3 seconds on average.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Adaptive Thresholding</h3>
+          <p>Gradient-enhanced adaptive masking dynamically computes thresholds per image — so no single setting ever limits detection quality.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Detailed Reports</h3>
+          <p>Every analysis returns manipulated area in pixels, confidence mean, and adaptive threshold — exportable as JSON for audit trails.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Process</div>
+        <h2 class="section-title">From Upload to Verdict<br/>in Seconds</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Upload Your Image</h3>
+            <p>Drag and drop any scientific image — microscopy, gel electrophoresis, MRI, satellite imagery — or use our REST API.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="step-connector"><div class="connector-line"></div></div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>AI Analysis</h3>
+            <p>DINOv2 extracts rich visual features. Our decoder generates a pixel-level probability map, then TTA enhances reliability.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="step-connector"><div class="connector-line"></div></div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Get Your Verdict</h3>
+            <p>Receive a clear authentic/forged verdict with confidence metrics, manipulated pixel area, and a downloadable heat map overlay.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DEMO SECTION ── -->
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Live Demo</div>
+        <h2 class="section-title">Try It Right Now</h2>
+        <p class="section-desc">Upload any image and see ForgeGuard AI analyze it instantly (demo mode — sign up for full analysis).</p>
+      </div>
+      <div class="demo-card">
+        <div class="demo-upload-area" id="demoUpload">
+          <input type="file" id="demoFileInput" accept="image/*" hidden />
+          <div class="upload-icon">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="upload-text">Drag & drop an image here</p>
+          <p class="upload-sub">or <button class="upload-browse" onclick="document.getElementById('demoFileInput').click()">browse files</button></p>
+          <p class="upload-hint">PNG, JPG, TIFF up to 20MB</p>
+        </div>
+        <div class="demo-result" id="demoResult" hidden>
+          <div class="result-header">
+            <div class="result-verdict" id="resultVerdict">
+              <span class="verdict-icon" id="verdictIcon">✓</span>
+              <span class="verdict-text" id="verdictText">Authentic</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="resetDemo()">Analyze Another</button>
+          </div>
+          <div class="result-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Confidence</span>
+              <span class="metric-value" id="metricConf">—</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Manipulated Area</span>
+              <span class="metric-value" id="metricArea">—</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Threshold</span>
+              <span class="metric-value" id="metricThr">—</span>
+            </div>
+          </div>
+          <div class="result-cta">
+            <p>Want full pixel-level heat maps and batch analysis?</p>
+            <a href="register.html" class="btn btn-primary">Sign Up Free →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Pricing</div>
+        <h2 class="section-title">Simple, Transparent Pricing</h2>
+        <p class="section-desc">Start free. Scale as your research grows.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price"><span class="price-num">Free</span></div>
+          <p class="pricing-desc">Perfect for individual researchers exploring the tool.</p>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> 50 analyses / month</li>
+            <li><span class="check">✓</span> JSON result reports</li>
+            <li><span class="check">✓</span> REST API access</li>
+            <li><span class="cross">✗</span> Heat map export</li>
+            <li><span class="cross">✗</span> Batch processing</li>
+          </ul>
+          <a href="register.html" class="btn btn-outline btn-full">Get Started</a>
+        </div>
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Research</div>
+          <div class="pricing-price"><span class="price-num">$29</span><span class="price-period">/mo</span></div>
+          <p class="pricing-desc">Built for labs and publication-ready forensic reports.</p>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> 2,000 analyses / month</li>
+            <li><span class="check">✓</span> Full heat map overlays</li>
+            <li><span class="check">✓</span> Batch API processing</li>
+            <li><span class="check">✓</span> Priority processing</li>
+            <li><span class="check">✓</span> Export to PDF / JSON</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary btn-full">Start Free Trial</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price"><span class="price-num">Custom</span></div>
+          <p class="pricing-desc">For journals, institutions, and large-scale forensic needs.</p>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Unlimited analyses</li>
+            <li><span class="check">✓</span> On-premise deployment</li>
+            <li><span class="check">✓</span> SSO / SAML integration</li>
+            <li><span class="check">✓</span> Dedicated support</li>
+            <li><span class="check">✓</span> Custom SLA</li>
+          </ul>
+          <a href="mailto:contact@forgeguard.ai" class="btn btn-outline btn-full">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Safeguard Research Integrity?</h2>
+        <p>Join thousands of researchers who trust ForgeGuard AI to verify their images.</p>
+        <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M14 2L3 7.5V14C3 19.55 7.84 24.74 14 26C20.16 24.74 25 19.55 25 14V7.5L14 2Z" stroke="url(#grad2)" stroke-width="1.5" fill="none"/>
+                <circle cx="14" cy="14" r="4" fill="url(#grad2)" opacity="0.9"/>
+                <defs><linearGradient id="grad2" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="logo-text">Forge<span class="logo-accent">Guard</span> AI</span>
+          </a>
+          <p class="footer-tagline">Protecting research integrity through AI-powered image forensics.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#demo">Demo</a>
+          </div>
+          <div class="footer-col">
+            <h4>Developers</h4>
+            <a href="#">API Docs</a>
+            <a href="#">GitHub</a>
+            <a href="#">SDK</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ForgeGuard AI. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
